@@ -2,12 +2,10 @@ import 'dotenv/config';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+
 import { GoogleGenAI } from '@google/genai';
 import { z } from 'zod';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
 const MODEL_NAME = 'gemini-3.5-flash-lite';
@@ -508,7 +506,7 @@ async function createApp(): Promise<void> {
   });
 
   const isProd = process.env.NODE_ENV === 'production';
-  const distDir = path.resolve(__dirname, 'dist');
+  const distDir = path.resolve(process.cwd(), 'dist');
 
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
