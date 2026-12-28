@@ -1,0 +1,6 @@
+{
+  "name": "MAXORA AI",
+  "description": "Public multilingual AI chatbot powered by Google Gemini with Uzbek and English support, real user accounts, and isolated cloud chat history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
